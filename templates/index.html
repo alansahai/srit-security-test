@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRIT Security Gate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Sri Ramakrishna Institute of Technology</h1>
+        <p>Campus Security Management System</p>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('entry')">Visitor Entry</button>
+            <button class="tab-btn" onclick="showTab('exit')">Visitor Exit</button>
+        </div>
+
+        <div id="entry" class="tab-content active">
+            <div class="split-layout">
+                <div class="camera-section">
+                    <video id="video" autoplay></video>
+                    <button id="snap-btn">📸 Capture Photo</button>
+                    <canvas id="canvas" style="display:none;"></canvas>
+                    <img id="photo-preview" src="" alt="Preview">
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>Mobile Number:</label>
+                        <input type="number" id="mobile" placeholder="Enter Mobile" onblur="checkVisitor()">
+                        <span id="status-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Visitor Name:</label>
+                        <input type="text" id="name" placeholder="Full Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Purpose:</label>
+                        <input type="text" id="purpose" placeholder="e.g. Meeting">
+                    </div>
+                    <button class="action-btn" onclick="generatePass()">Generate Pass & Print</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="exit" class="tab-content">
+            <div class="exit-box">
+                <h2>Visitor Checkout</h2>
+                <input type="number" id="exit-mobile" placeholder="Enter Mobile Number">
+                <button class="action-btn red" onclick="markExit()">Mark Exit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="printable-ticket">
+        <div class="ticket-header">
+            <h3>Sri Ramakrishna Institute of Technology(SRIT)</h3>
+            <hr>
+            <h4>VISITOR PASS</h4>
+        </div>
+        <div class="ticket-body">
+            <img id="ticket-photo" src="" alt="Visitor">
+            <p><strong>Name:</strong> <span id="ticket-name"></span></p>
+            <p><strong>Mobile:</strong> <span id="ticket-mobile"></span></p>
+            <p><strong>Purpose:</strong> <span id="ticket-purpose"></span></p>
+            <p><strong>In Time:</strong> <span id="ticket-time"></span></p>
+            <p><strong>Date:</strong> <span id="ticket-date"></span></p>
+        </div>
+        <div class="ticket-footer">
+            <p>** Please return this pass at the gate **</p>
+        </div>
+    </div>
+    <div class="ticket-body">
+    <img id="ticket-photo" src="" alt="Visitor Photo"> 
+    
+    <p><strong>Name:</strong> <span id="ticket-name"></span></p>
+    <p><strong>Mobile:</strong> <span id="ticket-mobile"></span></p>
+    <p><strong>Purpose:</strong> <span id="ticket-purpose"></span></p>
+    <p><strong>In Time:</strong> <span id="ticket-time"></span></p>
+    <p><strong>Date:</strong> <span id="ticket-date"></span></p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

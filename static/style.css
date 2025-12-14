@@ -1,0 +1,78 @@
+/* General Styling */
+body { font-family: 'Segoe UI', sans-serif; background-color: #f4f4f9; margin: 0; }
+
+.main-header {
+    background-color: #003366; /* SRIT Blue */
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container { max-width: 1000px; margin: 20px auto; background: white; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+
+/* Tabs */
+.tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid #ddd; }
+.tab-btn { flex: 1; padding: 15px; border: none; background: none; cursor: pointer; font-size: 18px; }
+.tab-btn.active { border-bottom: 4px solid #003366; font-weight: bold; color: #003366; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Form & Layout */
+.split-layout { display: flex; gap: 20px; }
+.camera-section, .form-section { flex: 1; display: flex; flex-direction: column; }
+
+video, #photo-preview { width: 100%; border-radius: 8px; border: 2px solid #ddd; margin-bottom: 10px; }
+#photo-preview { display: none; }
+
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; }
+input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+
+.action-btn { background: #28a745; color: white; padding: 15px; border: none; cursor: pointer; font-size: 16px; border-radius: 5px; margin-top: 10px; }
+.action-btn.red { background: #dc3545; }
+
+/* PRINT TICKET STYLING */
+#printable-ticket { display: none; }
+
+/* --- THE MAGIC: PRINT MODE --- */
+@media print {
+    body * { visibility: hidden; } /* Hide everything */
+    #printable-ticket, #printable-ticket * { 
+        visibility: visible; 
+        -webkit-print-color-adjust: exact; /* Force colors/images to print */
+        print-color-adjust: exact;
+    }
+    
+    #printable-ticket {
+        position: absolute;
+        left: 0; top: 0;
+        width: 300px; /* Adjust based on your thermal printer */
+        border: 2px solid black;
+        padding: 15px;
+        text-align: center;
+        display: block;
+        font-family: 'Courier New', monospace; /* Classic receipt font */
+    }
+    
+    /* Photo styling for the pass */
+    #ticket-photo { 
+        width: 120px; 
+        height: 120px; 
+        object-fit: cover; 
+        border-radius: 5px; /* Square with slight round edges looks better on receipts */
+        border: 2px solid #333;
+        display: block;
+        margin: 10px auto; /* Center the image */
+    }
+
+    .ticket-header h3 { font-size: 16px; margin: 0; }
+    .ticket-header h4 { font-size: 18px; margin: 10px 0; border: 1px solid black; display: inline-block; padding: 5px; }
+    
+    .ticket-body p { 
+        text-align: left; 
+        margin: 8px 0; 
+        border-bottom: 1px dashed #ccc; 
+        font-size: 14px;
+        font-weight: bold;
+    }
+}
